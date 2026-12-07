@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f4ef">
+  <title>Paper / Translate</title>
+  <link rel="stylesheet" href="../static/styles.css">
+  <script type="module" src="../static/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="" aria-label="Paper Translate home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>paper / translate</span>
+      </a>
+      <div class="topbar-center"><span class="status-dot"></span><span>Local document session</span></div>
+      <div class="topbar-side">PDF VIEWER <span class="topbar-divider"></span> ENGLISH</div>
+    </header>
+
+    <main class="workspace">
+      <section class="pane source-pane" aria-label="PDF source">
+        <header class="pane-heading">
+          <div class="pane-title-group">
+            <h1 id="document-name">Choose a PDF</h1>
+          </div>
+          <label class="open-button" for="pdf-input">
+            <span aria-hidden="true">＋</span><span>Open PDF</span>
+            <input id="pdf-input" type="file" accept="application/pdf,.pdf">
+          </label>
+
+          <div class="viewer-toolbar" aria-label="PDF page and zoom controls">
+            <div class="page-controls" aria-label="PDF page controls">
+              <button id="previous-page" class="icon-button" type="button" title="Previous page" aria-label="Previous page" disabled>←</button>
+              <label class="page-number-label" for="page-number">PAGE</label>
+              <input id="page-number" type="number" min="1" value="1" aria-label="Page number" disabled>
+              <span class="page-total">/ <span id="page-count">0</span></span>
+              <button id="next-page" class="icon-button" type="button" title="Next page" aria-label="Next page" disabled>→</button>
+            </div>
+            <div class="zoom-controls" aria-label="PDF zoom controls">
+            <select id="page-fit" aria-label="Page fit" disabled>
+              <option value="width">Fit width</option>
+              <option value="page">Fit page</option>
+              <option value="custom" disabled>Custom zoom</option>
+            </select>
+            <button id="zoom-out" class="icon-button" type="button" title="Zoom out" aria-label="Zoom out" disabled>−</button>
+            <output id="zoom-level" aria-live="polite">100%</output>
+            <button id="zoom-in" class="icon-button" type="button" title="Zoom in" aria-label="Zoom in" disabled>+</button>
+            </div>
+          </div>
+        </header>
+
+        <div id="pdf-viewer" class="pdf-viewer">
+          <div id="pdf-placeholder" class="pane-empty">
+            <span class="paper-glyph" aria-hidden="true">PDF</span>
+            <p>Open a document to begin</p>
+            <small>Select a PDF from this device.</small>
+          </div>
+          <img id="source-page" alt="Selected PDF page" hidden>
+        </div>
+        <div id="document-status" class="pane-status" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="pane translation-pane" aria-label="English translation">
+        <header class="pane-heading translation-heading">
+          <div class="pane-title-group">
+            <p class="eyebrow">ENGLISH TRANSLATION</p>
+            <h2 id="translation-page-label">Waiting for a page</h2>
+          </div>
+          <button id="enable-local-translator" class="local-translator-button" type="button">Enable local translation</button>
+          <div class="translation-mode-control" role="group" aria-label="Translation mode">
+            <label><input type="radio" name="translation-mode" value="paragraph" checked><span>Paragraph</span></label>
+            <label><input type="radio" name="translation-mode" value="line"><span>Line</span></label>
+          </div>
+          <label class="word-wrap-control">
+            <input id="word-wrap-toggle" type="checkbox" aria-controls="translation-content" checked>
+            Word wrap
+          </label>
+          <span id="translation-state" class="translation-state">READY</span>
+        </header>
+        <div id="translation-content" class="translation-content" aria-live="polite" aria-busy="false">
+          <div id="translation-placeholder" class="pane-empty translation-empty">
+            <span class="translation-glyph" aria-hidden="true">Aa</span>
+            <p>English will appear here</p>
+            <small>Choose a PDF to translate its current page.</small>
+          </div>
+          <div id="translation-page-stage" class="translation-page-stage" hidden>
+            <div id="translation-page-content" class="translation-page-content"></div>
+          </div>
+        </div>
+        <footer class="translation-footer">
+          <span class="translation-note">The web app translates page text locally in your browser.</span>
+          <button id="retry-translation" class="retry-button" type="button" hidden>Retry translation</button>
+        </footer>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
